@@ -1,0 +1,17 @@
+{
+  "repo": "https://github.com/ahzs645/PGMaps",
+  "commit": "9c3b24af9e816689ac5f0ebe2e49be1679dbaa5a",
+  "files": {
+    "LICENSE": "9a36d770fd314ec2c0d70e38385287de2007025662e3a4955b33d35924179903",
+    "src/maps/bcassessment/bylaws/municipal/engine.ts": "294bb197f4e11b47c3e8855f0f9c3a825e9a6b3a3d7b2ede1dec1d80e56a5812",
+    "src/maps/bcassessment/bylaws/municipal/engine.test.ts": "68500a2f11f65ce85b7619b838fffeb42bfa422ef6cf06bf4d31e5130cc6e0cb",
+    "src/maps/bcassessment/bylaws/municipal/model.ts": "67c7f800570ca16499b4d8ff248b8469899b4af9caa1c4b9098083b019d04739",
+    "src/maps/bcassessment/bylaws/municipal/permits.ts": "cfb5fd3212b894380efc38fa84ad1f8ff676fdb309659e0f911177ffbc223eb1",
+    "src/maps/bcassessment/bylaws/municipal/zoning.ts": "017b88e412732da8a9b375b25848afccbec41ee90de1ef0c69271f842e164dbb",
+    "src/maps/bcassessment/bylaws/municipal/catalogue.json": "5dab490d93dc9d14948d3ba90b779ed506c1e3c524ea44387b924ebfdb01232c",
+    "src/maps/bcassessment/bylaws/municipal/observation.json": "400f736248c63c6296985c836e03110117cf8eaa770779f34b302c638b7cf9a3",
+    "packages/legal-rules/spatial/prince-george-zoning-amendments.json": "7f1e46ac34bf7f76f1289e92df20a38eccc16acf0b82328a1717988ad347b5d9",
+    "packages/legal-rules/spatial/prince-george-zoning-exhibits.json": "03c6634f8a79f50c51737d24c58622d49d3687a813e274e3b2939e4c6e34ebd7",
+    "docs/research/prince-george-bylaws/municipal-backtest.json": "cfb15cab1d444ad10992048768f6badc59d9f377359d258dfc5f89ec9514523e"
+  }
+}

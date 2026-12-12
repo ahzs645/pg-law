@@ -1,0 +1,25 @@
+{
+  "site": {
+    "pid": null,
+    "address": "Synthetic example",
+    "outsideCity": false,
+    "notes": [],
+    "parcelArea": 510,
+    "overlays": [
+      {
+        "id": "zoning",
+        "status": "mapped",
+        "labels": [{ "name": "RS2", "squareMetres": 510 }],
+        "squareMetres": 510,
+        "notes": []
+      }
+    ]
+  },
+  "project": {
+    "date": "2026-12-11",
+    "work": ["principal"],
+    "use": "housing, single detached",
+    "form": "single",
+    "numbers": { "height": 11.1 }
+  }
+}

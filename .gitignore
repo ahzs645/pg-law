@@ -1,0 +1,6 @@
+node_modules/
+coverage/
+private/
+*.tsbuildinfo
+pg-bylaws-*.json
+pg-findings-*.json

@@ -1,0 +1,25 @@
+{
+  "name": "@ahzs645/pg-law",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline replay of Prince George municipal bylaw screens using a pinned PGMaps edition",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "sync": "node scripts/snapshot.mjs --sync",
+    "verify": "node scripts/snapshot.mjs",
+    "evaluate": "tsx src/cli.ts",
+    "backtest": "tsx scripts/backtest.ts",
+    "test": "cd snapshot && vitest run && cd .. && vitest run tests",
+    "check": "npm run verify && tsc --noEmit && npm test"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.30",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vitest": "4.1.8"
+  }
+}
