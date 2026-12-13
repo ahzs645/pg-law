@@ -17,6 +17,14 @@ describe('offline evaluator', () => {
     expect(screen({ ...previous, sources: {}, findings: [] })).toEqual(result)
     expect(() => screen({ ...previous, observation: { ...previous.observation, observed: '2001-01-01' } })).toThrow()
   })
+  it('replays a previous observation but rejects a mismatched version or date', () => {
+    const r = screen({ ...example, project: { ...example.project, date: '2026-12-11' } })
+    expect(edition.supportedDates).toContain(r.project.date)
+    expect(r.engineRevision).toBe(edition.engineRevision)
+    expect(screen(r)).toEqual(r)
+    expect(() => screen({ ...r, engineRevision: '0'.repeat(64) })).toThrow()
+    expect(() => screen({ ...r, project: { ...r.project, date: '2002-02-02' } })).toThrow()
+  })
   it('withholds current rules at another date', () => {
     const r = screen({ ...example, project: { ...example.project, date: '2020-02-02' } })
     expect(r.current).toBe(false)

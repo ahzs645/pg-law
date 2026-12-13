@@ -2,7 +2,7 @@
 
 Run the Prince George municipal screening engine outside [PGMaps](https://github.com/ahzs645/PGMaps). The command reads local JSON. It does not query City services, send case files anywhere or grant approval.
 
-[PGMaps is the source of the rules](https://github.com/ahzs645/PGMaps/tree/9c3b24af9e816689ac5f0ebe2e49be1679dbaa5a/src/maps/bcassessment/bylaws/municipal). This checkout includes the same evaluator, tests, source catalogue, amendment records and mapped exhibit metadata. The [manifest](snapshot/manifest.json) pins their source commit and SHA-256 digests. [Scope and limitations](https://github.com/ahzs645/PGMaps/blob/9c3b24af9e816689ac5f0ebe2e49be1679dbaa5a/docs/municipal-bylaw-engine.md) describe which parts of the 15 source bylaws have automated checks.
+[PGMaps is the source of the rules](https://github.com/ahzs645/PGMaps/tree/729814eaec0c438f1727a5b273c470365a3ad420/src/maps/bcassessment/bylaws/municipal). This checkout includes the same evaluator, tests, source catalogue, amendment records and mapped exhibit metadata. The [manifest](snapshot/manifest.json) pins their source commit and SHA-256 digests. [Scope and limitations](https://github.com/ahzs645/PGMaps/blob/729814eaec0c438f1727a5b273c470365a3ad420/docs/municipal-bylaw-engine.md) describe which parts of the 15 source bylaws have automated checks.
 
 ## Use
 
@@ -27,6 +27,8 @@ Output goes to standard output unless a new filename is given. The command refus
 
 You can also supply the two fields `site` and `project` directly. Use the [schema](snapshot/src/maps/bcassessment/bylaws/municipal/model.ts). Provide confirmed facts and measured layers, keeping the site footprint area separate from proposed lot dimensions. Omit unknown measurements and answers. An unavailable layer is different from a measured absence. Other dates show dated amendment leads and withhold the current edition's numeric checks. A public observation cannot establish the authoritative in-force date.
 
+The edition command lists supported observations and the full engine digest. The December 11 and 12 observations use identical register and PDF inputs. Version 2 files require the matching engine revision. Use the corresponding snapshot commit for an older engine. Version 1 inputs from supported observations can be recalculated under the installed rules. Legacy footprints never substitute for gross area. Read-only reports for unsupported dates cannot supply evidence for an offline calculation.
+
 ## Public data replay
 
 [The pinned public comparison](snapshot/docs/research/prince-george-bylaws/municipal-backtest.json) records the original data digests. With the corresponding PGMaps replay outside this checkout, run the following command.
@@ -35,7 +37,7 @@ You can also supply the two fields `site` and `project` directly. Use the [schem
 npm run backtest -- ../municipal-run/replay.json
 ```
 
-The command checks the input digest and compares zoning and five protection-area counts against the pinned PGMaps results. The December 11, 2026 run processed 33,074 cadastral features, 80 zone codes and 32,794 comparable zoning records. It reproduced 148 discrepancies. These are agreement checks between public datasets. Independently reviewed professional determinations are still needed. Use PGMaps for new GIS extraction, application routing, geometry comparisons, legislative monitoring and the strict release checks.
+The command checks the input digest and compares zoning and five protection-area counts against the pinned PGMaps results. The December 12, 2026 run processed 33,074 cadastral features, 80 zone codes and 32,794 comparable zoning records. It reproduced 148 discrepancies and 217 completed variance candidates across 203 current features. The unit suite tests 16 recorded departures from [11 Council motions](snapshot/docs/research/prince-george-bylaws/council-variances.json), including one defeated approval motion. The engine tests the printed requirements separately from the vote. These are agreement checks between public datasets. Independently reviewed professional determinations are still needed. Use PGMaps for new GIS extraction, application routing, geometry comparisons, legislative monitoring and the strict release checks.
 
 ## Refresh from PGMaps
 

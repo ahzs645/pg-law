@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { z } from 'zod'
 import { evaluate } from '../snapshot/src/maps/bcassessment/bylaws/municipal/engine'
 import {
+  engineRevision,
   observation,
   projectSchema,
   siteSchema,
@@ -21,7 +22,16 @@ function data<T>(path: string): T {
   }
   return JSON.parse(buffer.toString('utf8')) as T
 }
+// Refuse mixed code and data snapshots even if the CLI is run without npm run verify.
+for (const [path, digest] of Object.entries(manifest.files)) {
+  if (!path.startsWith('src/maps/bcassessment/bylaws/municipal/')) continue
+  const bytes = readFileSync(new URL('../snapshot/' + path, import.meta.url))
+  if (createHash('sha256').update(bytes).digest('hex') !== digest)
+    throw Error('Municipal engine file does not match the pinned snapshot.')
+}
 const catalogue = verifyCatalogue(data<Catalogue>('src/maps/bcassessment/bylaws/municipal/catalogue.json'))
+if (data<{ edition: string }>('docs/research/prince-george-bylaws/municipal-backtest.json').edition !== engineRevision)
+  throw Error('The public replay belongs to a different engine revision.')
 const history: History = {
   amendments: data('packages/legal-rules/spatial/prince-george-zoning-amendments.json'),
   exhibits: data('packages/legal-rules/spatial/prince-george-zoning-exhibits.json'),
@@ -29,6 +39,8 @@ const history: History = {
 export const edition = {
   source: manifest.repo + '/tree/' + manifest.commit,
   observed: observation.observed,
+  supportedDates: [...observation.previous, observation.observed],
+  engineRevision,
   catalogue: observation.catalogue,
 }
 

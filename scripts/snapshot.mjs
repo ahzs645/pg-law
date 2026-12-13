@@ -9,12 +9,21 @@ const root = fileURLToPath(new URL('../snapshot/', import.meta.url))
 const municipal = 'src/maps/bcassessment/bylaws/municipal/'
 const files = [
   'LICENSE',
-  ...['engine.ts', 'engine.test.ts', 'model.ts', 'permits.ts', 'zoning.ts', 'catalogue.json', 'observation.json'].map(
-    (name) => municipal + name,
-  ),
+  ...[
+    'engine.ts',
+    'engine.test.ts',
+    'model.ts',
+    'permits.ts',
+    'zoning.ts',
+    'catalogue.json',
+    'observation.json',
+    'revision.json',
+    'contracts.json',
+  ].map((name) => municipal + name),
   'packages/legal-rules/spatial/prince-george-zoning-amendments.json',
   'packages/legal-rules/spatial/prince-george-zoning-exhibits.json',
   'docs/research/prince-george-bylaws/municipal-backtest.json',
+  'docs/research/prince-george-bylaws/council-variances.json',
 ]
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex')
 const read = (path) => readFileSync(join(root, path))
@@ -43,6 +52,10 @@ assert.deepEqual(Object.keys(manifest.files), files)
 for (const path of files)
   assert.equal(sha(read(path)), manifest.files[path], path + ' differs from the recorded PGMaps file')
 const observation = json(municipal + 'observation.json')
+assert.equal(
+  json(municipal + 'revision.json').engine,
+  json('docs/research/prince-george-bylaws/municipal-backtest.json').edition,
+)
 assert.equal(observation.catalogue, manifest.files[municipal + 'catalogue.json'])
 assert.equal(observation.observed, json('docs/research/prince-george-bylaws/municipal-backtest.json').date)
 console.log(

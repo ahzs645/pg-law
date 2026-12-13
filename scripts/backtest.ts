@@ -19,7 +19,13 @@ interface Parcel {
   field: string[]
   layers: Record<string, Record<string, number>>
 }
-const { parcels }: { parcels: Parcel[] } = JSON.parse(raw.toString('utf8'))
+interface Application {
+  kind: string
+  completed: number | null
+  status: string
+  parcel: number | null
+}
+const { parcels, applications }: { parcels: Parcel[]; applications: Application[] } = JSON.parse(raw.toString('utf8'))
 const codes = new Set<string>()
 const risks: Record<string, number> = {}
 let compared = 0,
@@ -54,7 +60,21 @@ for (const row of parcels) {
     if (finding.status !== 'inactive') risks[id] = (risks[id] ?? 0) + 1
   }
 }
+const variances = applications.filter(
+  (a) => a.kind === 'DEVELOPMENT VARIANCE PERMIT' && a.status === 'COMPLETED' && a.completed && a.parcel !== null,
+)
+const varianceCandidates = {
+  completed: variances.length,
+  distinctFeatures: new Set(variances.map((a) => a.parcel)).size,
+}
+assert.deepEqual(varianceCandidates, baseline.applications.varianceCandidates)
 const metrics = { features: parcels.length, compared, equal, different: compared - equal, distinctCodes: codes.size }
 for (const [key, value] of Object.entries(metrics)) assert.equal(value, baseline.parcelComparison[key], key)
 assert.deepEqual(risks, baseline.positiveOverlap)
-console.log(JSON.stringify({ date: edition.observed, metrics, positiveOverlap: risks }, null, 2))
+console.log(
+  JSON.stringify(
+    { date: edition.observed, engine: edition.engineRevision, metrics, positiveOverlap: risks, varianceCandidates },
+    null,
+    2,
+  ),
+)
