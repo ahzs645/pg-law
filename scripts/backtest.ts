@@ -134,7 +134,16 @@ const varianceCandidates = {
   distinctFeatures: new Set(variances.map((a) => a.parcel)).size,
 }
 assert.deepEqual(varianceCandidates, baseline.applications.varianceCandidates)
-const metrics = { features: parcels.length, compared, equal, different: compared - equal, distinctCodes: codes.size }
+const metrics = {
+  features: parcels.length,
+  withPid: parcels.filter((row) => row.pid !== null && /^\d{9}$/.test(row.pid)).length,
+  compared,
+  equal,
+  different: compared - equal,
+  distinctCodes: codes.size,
+}
+assert.equal(baseline.parcelComparison.crossCheck.checked, metrics.different)
+assert.equal(baseline.parcelComparison.crossCheck.matchingCodes, metrics.different)
 for (const [key, value] of Object.entries(metrics)) assert.equal(value, baseline.parcelComparison[key], key)
 assert.deepEqual(risks, baseline.positiveOverlap)
 console.log(

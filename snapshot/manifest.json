@@ -1,21 +1,21 @@
 {
   "repo": "https://github.com/ahzs645/PGMaps",
-  "commit": "e56138749746ee16eb76ae2b1dfc1bce5d913907",
+  "commit": "247e6850ba0a7c93a14934f1823777e536d64661",
   "files": {
     "LICENSE": "9a36d770fd314ec2c0d70e38385287de2007025662e3a4955b33d35924179903",
-    "src/maps/bcassessment/bylaws/municipal/engine.ts": "7e5be0a1560b2a7f616cb437eea87d1cb3c49248e331171c272b5c992ec77114",
-    "src/maps/bcassessment/bylaws/municipal/comparison.ts": "028da69b2d6612dfad8bc7b40a52e1ae6cac7fa50a71d009f9a810f8023352e4",
-    "src/maps/bcassessment/bylaws/municipal/engine.test.ts": "5b19e70c6415f84f264b4b27b475d20e7b33fa61e4eb000144d94d44b37413f8",
-    "src/maps/bcassessment/bylaws/municipal/model.ts": "394ff58a5bb494fc31d5588b8178cdddd917a4899220b0d1e6f6136c245fd238",
+    "src/maps/bcassessment/bylaws/municipal/engine.ts": "ae9729d688fef18de939430e046a47d77660652285a9c5fe6df292f4f031385e",
+    "src/maps/bcassessment/bylaws/municipal/comparison.ts": "05f42f9bdad3eda5e76e5da0a65220214a2d7899d26bd731fd887e3a4b1da114",
+    "src/maps/bcassessment/bylaws/municipal/engine.test.ts": "32f9037dc4b06ace6ed5da6f2d7737c20a3f0353d06b207552886cedab94191d",
+    "src/maps/bcassessment/bylaws/municipal/model.ts": "4338910aeb62a42b59583f02c6497a075ff2a4df5f61f7f6193c7d538fffbfdf",
     "src/maps/bcassessment/bylaws/municipal/permits.ts": "529d90903a81173f9363516dc4f04d5707b8238ec035e8f08bb4595babd1dd74",
-    "src/maps/bcassessment/bylaws/municipal/zoning.ts": "9d9c67ca595aee6d9a07c48f4e983e1a52606a86f0ae993466e59fb241363caf",
+    "src/maps/bcassessment/bylaws/municipal/zoning.ts": "361d0b35501a1bfc547083318b6d413871d20fad893be27690662895b876cc5b",
     "src/maps/bcassessment/bylaws/municipal/catalogue.json": "5dab490d93dc9d14948d3ba90b779ed506c1e3c524ea44387b924ebfdb01232c",
-    "src/maps/bcassessment/bylaws/municipal/observation.json": "59ac23a5b27bf8e0b013311d3ac3b14439e2e83ae7c5539775158f2e67d9c8c9",
-    "src/maps/bcassessment/bylaws/municipal/revision.json": "1796c76674feb8450165aae14fe9b149d6a2b7c012abdfad6650f773e20a101d",
+    "src/maps/bcassessment/bylaws/municipal/observation.json": "2a8bd4f6cfe345ab4228eee53a97adf2a223791779fabb7a53a81eef55ca1489",
+    "src/maps/bcassessment/bylaws/municipal/revision.json": "0325f62ac32c5333e4ef5139f5a71151d90203ab3cbb65b88345c6a285998c22",
     "src/maps/bcassessment/bylaws/municipal/contracts.json": "668cb3d0546c0bacc694beaf42c981b033305afd5d5de5c15bc78c5ebfb3966d",
     "packages/legal-rules/spatial/prince-george-zoning-amendments.json": "7f1e46ac34bf7f76f1289e92df20a38eccc16acf0b82328a1717988ad347b5d9",
     "packages/legal-rules/spatial/prince-george-zoning-exhibits.json": "03c6634f8a79f50c51737d24c58622d49d3687a813e274e3b2939e4c6e34ebd7",
-    "docs/research/prince-george-bylaws/municipal-backtest.json": "f1a3e1bbb05aa03dcfe79ab2eb2e14e5dd1d2afad078797d157008de15c788ac",
+    "docs/research/prince-george-bylaws/municipal-backtest.json": "c3d01fb631f97dfbe0ebd150f5284ac0fdb2505049f0649894b392166a891104",
     "docs/research/prince-george-bylaws/council-variances.json": "146afc1b52c43b6f8b4cd075efc62fab800bb8c1d3d91ed4cc9ca16b9714c7b5"
   }
 }
