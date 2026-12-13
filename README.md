@@ -2,7 +2,7 @@
 
 Run the Prince George municipal screening engine outside [PGMaps](https://github.com/ahzs645/PGMaps). The command reads local JSON. It does not query City services, send case files anywhere or grant approval.
 
-[PGMaps is the source of the rules](https://github.com/ahzs645/PGMaps/tree/729814eaec0c438f1727a5b273c470365a3ad420/src/maps/bcassessment/bylaws/municipal). This checkout includes the same evaluator, tests, source catalogue, amendment records and mapped exhibit metadata. The [manifest](snapshot/manifest.json) pins their source commit and SHA-256 digests. [Scope and limitations](https://github.com/ahzs645/PGMaps/blob/729814eaec0c438f1727a5b273c470365a3ad420/docs/municipal-bylaw-engine.md) describe which parts of the 15 source bylaws have automated checks.
+[PGMaps is the source of the rules](https://github.com/ahzs645/PGMaps/tree/e56138749746ee16eb76ae2b1dfc1bce5d913907/src/maps/bcassessment/bylaws/municipal). This checkout includes the same evaluator, tests, source catalogue, amendment records and mapped exhibit metadata. The [manifest](snapshot/manifest.json) pins their source commit and SHA-256 digests. [Scope and limitations](https://github.com/ahzs645/PGMaps/blob/e56138749746ee16eb76ae2b1dfc1bce5d913907/docs/municipal-bylaw-engine.md) describe which parts of the 15 source bylaws have automated checks.
 
 ## Use
 
@@ -29,6 +29,10 @@ You can also supply the two fields `site` and `project` directly. Use the [schem
 
 The edition command lists supported observations and the full engine digest. The December 11 and 12 observations use identical register and PDF inputs. Version 2 files require the matching engine revision. Use the corresponding snapshot commit for an older engine. Version 1 inputs from supported observations can be recalculated under the installed rules. Legacy footprints never substitute for gross area. Read-only reports for unsupported dates cannot supply evidence for an offline calculation.
 
+### Comparing alternative zones
+
+A scoped review can carry `site.cityZoning` with the cadastral field, mapped codes from the City footprint and number of matching records. For example, keep `"cityZoning":{"attribute":["RS1"],"mapped":["AR3"],"records":1}` separate from the measured assessment overlays. The output lists `zoneOptions` with their sources and recomputes each alternative. Unresolved comparisons stay under review. A `conditionalStatus` describes what would follow only if that zone applied. Never use it as a site determination.
+
 ## Public data replay
 
 [The pinned public comparison](snapshot/docs/research/prince-george-bylaws/municipal-backtest.json) records the original data digests. With the corresponding PGMaps replay outside this checkout, run the following command.
@@ -37,7 +41,7 @@ The edition command lists supported observations and the full engine digest. The
 npm run backtest -- ../municipal-run/replay.json
 ```
 
-The command checks the input digest and compares zoning and five protection-area counts against the pinned PGMaps results. The December 12, 2026 run processed 33,074 cadastral features, 80 zone codes and 32,794 comparable zoning records. It reproduced 148 discrepancies and 217 completed variance candidates across 203 current features. The unit suite tests 16 recorded departures from [11 Council motions](snapshot/docs/research/prince-george-bylaws/council-variances.json), including one defeated approval motion. The engine tests the printed requirements separately from the vote. These are agreement checks between public datasets. Independently reviewed professional determinations are still needed. Use PGMaps for new GIS extraction, application routing, geometry comparisons, legislative monitoring and the strict release checks.
+The command checks the input digest and compares zoning and five protection-area counts against the pinned PGMaps results. The December 12, 2026 run processed 33,074 cadastral features, 80 zone codes and 32,794 comparable zoning records. It reproduced 148 discrepancies and 217 completed variance candidates across 203 current features. Another 13 records were marked denied, bringing the combined total to 213 features. Three features occurred under both statuses. The replay checks all seven audit cutoffs, the discrepancy list digest, and the 12 reversals among 23 direct conflicts for a hypothetical 1,000 m² subdivision 25 m wide. The unit suite tests 16 recorded departures from [11 Council motions](snapshot/docs/research/prince-george-bylaws/council-variances.json), including one defeated approval motion. The engine tests the printed requirements separately from the vote. These are agreement checks between public datasets. Independently reviewed professional determinations are still needed. Use PGMaps for new GIS extraction, application routing, geometry comparisons, legislative monitoring and the strict release checks.
 
 ## Refresh from PGMaps
 

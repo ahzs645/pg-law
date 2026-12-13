@@ -25,6 +25,20 @@ describe('offline evaluator', () => {
     expect(() => screen({ ...r, engineRevision: '0'.repeat(64) })).toThrow()
     expect(() => screen({ ...r, project: { ...r.project, date: '2002-02-02' } })).toThrow()
   })
+  it('recomputes conflicting City zones and their conditional measurements', () => {
+    const r = screen({
+      site: { ...example.site, cityZoning: { attribute: ['AR3'], mapped: ['RS2'], records: 1 } },
+      project: { date: edition.observed, work: ['subdivision'], form: 'single', numbers: { area: 1000, width: 25 } },
+    })
+    const replay = screen(JSON.parse(JSON.stringify({ ...r, zoneOptions: [], findings: [] })))
+    expect(replay.zones).toEqual(['RS2', 'AR3'])
+    expect(
+      replay.findings.filter((f) => f.id.endsWith('.area.min')).map((f) => [f.status, f.conditionalStatus]),
+    ).toEqual([
+      ['review', 'within'],
+      ['review', 'outside'],
+    ])
+  })
   it('withholds current rules at another date', () => {
     const r = screen({ ...example, project: { ...example.project, date: '2020-02-02' } })
     expect(r.current).toBe(false)

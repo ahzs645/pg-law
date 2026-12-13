@@ -11,6 +11,7 @@ const files = [
   'LICENSE',
   ...[
     'engine.ts',
+    'comparison.ts',
     'engine.test.ts',
     'model.ts',
     'permits.ts',
